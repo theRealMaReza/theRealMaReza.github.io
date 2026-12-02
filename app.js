@@ -127,38 +127,62 @@
     {
       type: "image",
       thumb: "assets/map-world.webp",
-      title: "Painted Chart — Europe, Middle East & India (1453)",
-      desc: "Zoomed-out atlas presentation with curved borders and historical realms."
+      title: "The Painted Chart: Africa, Europe and Asia in 1453",
+      desc: "Zoomed out, the whole map reads like an antique atlas: 2,097 provinces and 415 realms."
     },
     {
       type: "image",
       thumb: "assets/map-balkans.webp",
-      title: "3D Campaign Map — Balkans & Anatolia",
-      desc: "Detailed topography, cities, marching armies, and sea lanes."
+      title: "3D Map: the Balkans and Anatolia",
+      desc: "Terrain, towns, fleets and armies around Constantinople on the first morning."
+    },
+    {
+      type: "image",
+      thumb: "assets/japan.webp",
+      title: "Japan under the Ashikaga",
+      desc: "Kyoto and the shugo provinces, with towns built in each region's own style."
     },
     {
       type: "image",
       thumb: "assets/battle.webp",
-      title: "Real-Time Tactical Battles",
-      desc: "Direct regiment control with formations, stances, morale, and speed controls."
+      title: "Real-Time Battles",
+      desc: "Command regiments with formations and stances, or auto-resolve the fight."
     },
     {
       type: "image",
       thumb: "assets/court.webp",
-      title: "Court & Ruling Dynasty",
-      desc: "Historical 1453 rulers, traits, succession laws, and manuscript portraits."
+      title: "Court and Ruling Family",
+      desc: "Real rulers of 1453 with traits, heirs, councils and manuscript portraits."
+    },
+    {
+      type: "image",
+      thumb: "assets/crowns.webp",
+      title: "Crowns to Claim",
+      desc: "58 nations to form, each with the lands it needs."
+    },
+    {
+      type: "image",
+      thumb: "assets/sys-hre.webp",
+      title: "The Imperial Diet",
+      desc: "Electors, Imperial Authority and the Reichstag reforms of the Holy Roman Empire."
+    },
+    {
+      type: "image",
+      thumb: "assets/event.webp",
+      title: "Historical Events",
+      desc: "Choices from the Janissaries and the sipahis to the Wars of the Roses."
     },
     {
       type: "image",
       thumb: "assets/trade.webp",
-      title: "Overland & Sea Trade Routes",
-      desc: "Route goods from Tabriz to Constantinople and manage toll policies."
+      title: "Overland and Sea Trade",
+      desc: "Route goods between markets and set your toll policy."
     },
     {
       type: "image",
       thumb: "assets/diplomacy.webp",
-      title: "Diplomacy & War Negotiation",
-      desc: "Form alliances, issue guarantees, enforce embargoes, and broker peace."
+      title: "Diplomacy and War",
+      desc: "Alliances, guarantees, embargoes and peace negotiations."
     }
   ];
 
