@@ -942,3 +942,65 @@ h3 {
   .carousel-controls { gap: 0.5rem; }
   .pager-arrow { font-size: 1.2rem; padding: 0.35rem 0.75rem; }
 }
+
+/* Ways to Rule (Kayser) */
+.realm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 3.5rem;
+}
+
+.realm-card {
+  background: var(--bg-bar);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.realm-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.realm-card > div {
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.realm-card h3 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--white);
+  margin: 0 0 0.4rem;
+}
+
+.realm-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.alpha-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.5rem;
+}
+
+.alpha-info .feature-list { margin: 0; }
+.alpha-info strong { color: var(--white); }
+.alpha-copy { color: var(--text-muted); margin: 0 0 1rem; font-size: 0.95rem; }
+
+@media (max-width: 960px) {
+  .realm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alpha-info { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .realm-grid { grid-template-columns: minmax(0, 1fr); }
+}
