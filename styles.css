@@ -182,7 +182,8 @@ h3 {
 .navbar {
   position: fixed;
   top: 0;
-  inset-x: 0;
+  left: 0;
+  right: 0;
   height: 56px;
   z-index: 50;
   background: rgba(14, 12, 14, 0.92);
@@ -693,10 +694,14 @@ h3 {
   color: var(--text-muted);
 }
 
-.launch-notes-grid strong {
+.launch-notes-grid > div > strong {
   display: block;
   color: var(--white);
   margin-bottom: 0.2rem;
+}
+
+.launch-notes-grid span strong {
+  color: var(--white);
 }
 
 /* Footer */
@@ -839,4 +844,10 @@ h3 {
     min-height: 74vh;
     padding-bottom: 3rem;
   }
+}
+
+@media (max-width: 520px) {
+  .pager-label { display: none; }
+  .carousel-controls { gap: 0.5rem; }
+  .pager-arrow { font-size: 1.2rem; padding: 0.35rem 0.75rem; }
 }
