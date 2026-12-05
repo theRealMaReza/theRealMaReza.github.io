@@ -35,6 +35,7 @@
         <a href="#media">Media</a>
         <a href="#features">Features</a>
         <a href="#download">Download</a>
+        <a href="#whats-new">What's New</a>
       </nav>
 
       <div class="nav-actions">
@@ -196,6 +197,7 @@
           <div class="eyebrow">Play Free Alpha</div>
           <h2 class="display-heading">Download Gez</h2>
           <p class="section-sub">Standalone desktop builds. Local saves, no account required.</p>
+          <p class="download-count" id="download-count" hidden></p>
         </div>
 
         <div class="platform-grid" id="platform-grid">
@@ -218,6 +220,11 @@
               <span>Extract <code>Gez-Linux.tar.gz</code>, ensure <code>Gez.x86_64</code> is executable (<code>chmod +x Gez.x86_64</code>), and run <code>./Gez.x86_64</code>.</span>
             </div>
           </div>
+        </div>
+
+        <div class="whats-new" id="whats-new" hidden>
+          <div class="launch-notes-title">What's New in Each Build</div>
+          <div id="whats-new-list"><!-- Populated by app.js from the GitHub releases --></div>
         </div>
       </div>
     </section>

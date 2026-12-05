@@ -699,6 +699,97 @@ h3 {
   margin-bottom: 0.2rem;
 }
 
+.download-count {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.whats-new {
+  border-top: 1px solid var(--hairline);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.build-notes {
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.85rem 0;
+}
+
+.build-notes summary {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.build-notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.build-notes summary::before {
+  content: "+";
+  color: var(--gold);
+  width: 1ch;
+}
+
+.build-notes[open] summary::before {
+  content: "\2212";
+}
+
+.build-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.build-version,
+.build-date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.build-latest {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dark-ink);
+  background: var(--gold);
+  padding: 0.1rem 0.45rem;
+}
+
+.build-body {
+  padding: 0.6rem 0 0 1.75ch;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 75ch;
+}
+
+.build-body p {
+  margin: 0.4rem 0;
+}
+
+.build-body ul {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+}
+
+.build-body li {
+  margin: 0.25rem 0;
+}
+
+.build-body a {
+  color: var(--gold);
+}
+
 /* Footer */
 .site-footer {
   background: var(--bg-bar);

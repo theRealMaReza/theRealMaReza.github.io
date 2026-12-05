@@ -97,6 +97,74 @@
     })
     .catch(() => {});
 
+  // 3b. What's New in each build + total downloads (from the GitHub releases)
+  const countEl = document.getElementById("download-count");
+  const newsEl = document.getElementById("whats-new");
+  const newsList = document.getElementById("whats-new-list");
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function linkify(text) {
+    return esc(text).replace(/https:\/\/[^\s<]+[^\s<.,)]/g, (url) => `<a href="${url}">${url}</a>`);
+  }
+
+  function buildName(tag) {
+    const m = /^v(\d+(?:\.\d+)*)-(.+)$/.exec(tag || "");
+    if (!m) return esc(tag || "");
+    const name = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+    return `${esc(name)} <span class="build-version">v${esc(m[1])}</span>`;
+  }
+
+  function notesHtml(body) {
+    let html = "";
+    let inList = false;
+    (body || "").split(/\r?\n/).forEach((raw) => {
+      const line = raw.trim();
+      const item = /^[-*]\s+(.*)$/.exec(line);
+      if (item) {
+        if (!inList) { html += "<ul>"; inList = true; }
+        html += `<li>${linkify(item[1])}</li>`;
+        return;
+      }
+      if (inList) { html += "</ul>"; inList = false; }
+      if (line) html += `<p>${linkify(line)}</p>`;
+    });
+    if (inList) html += "</ul>";
+    return html;
+  }
+
+  fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((releases) => {
+      if (!Array.isArray(releases)) return;
+      releases = releases.filter((r) => !r.draft);
+      const total = releases.reduce(
+        (sum, r) => sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
+        0
+      );
+      if (countEl) {
+        countEl.textContent = `${total.toLocaleString()} download${total === 1 ? "" : "s"} so far`;
+        countEl.hidden = false;
+      }
+      if (!newsEl || !newsList || releases.length === 0) return;
+      newsList.innerHTML = releases
+        .map((r, i) => {
+          const date = r.published_at
+            ? new Date(r.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+            : "";
+          return `
+            <details class="build-notes"${i === 0 ? " open" : ""}>
+              <summary><span class="build-name">${buildName(r.tag_name)}</span>${date ? `<span class="build-date">${esc(date)}</span>` : ""}${i === 0 ? `<span class="build-latest">Latest</span>` : ""}</summary>
+              <div class="build-body">${notesHtml(r.body)}</div>
+            </details>`;
+        })
+        .join("");
+      newsEl.hidden = false;
+    })
+    .catch(() => {});
+
   // 4. Media Carousel (Slide 0 = Trailer slot, Slides 1..6 = Screenshots)
   const trailerCfg = cfg.trailer || {};
   const ytId = extractYoutubeId(trailerCfg.youtubeUrl);
