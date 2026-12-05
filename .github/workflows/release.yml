@@ -12,6 +12,11 @@ on:
         required: false
         default: "Alpha build of Gez for Mac, Windows, and Linux."
         type: string
+      run_id:
+        description: "Optional specific CI run ID from theRealMaReza/gez"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -29,19 +34,24 @@ jobs:
           set -euo pipefail
           mkdir -p dist
 
-          echo "Checking recent CI runs on ${SOURCE_REPO} (main)..."
-          RUN_ID=$(
-            GH_TOKEN="$GAME_GH_TOKEN" gh api \
-              "repos/${SOURCE_REPO}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=25" \
-              --jq '.workflow_runs[] | select(.conclusion == "success" or .conclusion == "failure") | .id' \
-            | while read -r id; do
-                ARTIFACTS=$(GH_TOKEN="$GAME_GH_TOKEN" gh api "repos/${SOURCE_REPO}/actions/runs/${id}/artifacts" --jq '[.artifacts[] | select(.expired == false) | .name] | join(",")')
-                if [[ "$ARTIFACTS" == *"gez-godot-macos"* && "$ARTIFACTS" == *"gez-godot-windows"* && "$ARTIFACTS" == *"gez-godot-linux"* ]]; then
-                  echo "$id"
-                  break
-                fi
-              done
-          )
+          if [ -n "${{ inputs.run_id }}" ]; then
+            RUN_ID="${{ inputs.run_id }}"
+            echo "Using requested CI run ${RUN_ID} from ${SOURCE_REPO}"
+          else
+            echo "Checking recent CI runs on ${SOURCE_REPO} (main)..."
+            RUN_ID=$(
+              GH_TOKEN="$GAME_GH_TOKEN" gh api \
+                "repos/${SOURCE_REPO}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=25" \
+                --jq '.workflow_runs[] | select(.conclusion == "success" or .conclusion == "failure") | .id' \
+              | while read -r id; do
+                  ARTIFACTS=$(GH_TOKEN="$GAME_GH_TOKEN" gh api "repos/${SOURCE_REPO}/actions/runs/${id}/artifacts" --jq '[.artifacts[] | select(.expired == false) | .name] | join(",")')
+                  if [[ "$ARTIFACTS" == *"gez-godot-macos"* && "$ARTIFACTS" == *"gez-godot-windows"* && "$ARTIFACTS" == *"gez-godot-linux"* ]]; then
+                    echo "$id"
+                    break
+                  fi
+                done
+            )
+          fi
 
           if [ -z "$RUN_ID" ]; then
             echo "::error::Could not find a recent main CI run with Mac, Windows, and Linux artifacts. If the game repo is private (or cross-repo artifact download needs auth), add a GAME_TOKEN secret with Actions:Read on ${SOURCE_REPO}."
