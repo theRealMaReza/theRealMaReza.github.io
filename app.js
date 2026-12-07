@@ -187,46 +187,106 @@
     {
       type: "trailer",
       thumb: hasTrailer ? "assets/trailer-thumb.webp" : "assets/battle.webp",
-      title: hasTrailer ? "Official Alpha Trailer" : "Official Trailer — Coming Soon",
+      title: hasTrailer ? "Official Trailer" : "Official Trailer — Coming Soon",
       desc: hasTrailer
-        ? "From Edirne to Konstantiniyye — young Mehmed studies, trains, marches, and rises as Kayser-e Rum."
+        ? "Paintings of young Mehmed, then the real game, from Constantinople to Kyoto and Beijing."
         : trailerCfg.comingSoonNote || "Trailer in production. Click to tour alpha gameplay screenshots."
     },
     {
       type: "image",
       thumb: "assets/map-world.webp",
-      title: "Painted Chart — Europe, Middle East & India (1453)",
-      desc: "Zoomed-out atlas presentation with curved borders and historical realms."
+      title: "The Painted Chart: Africa, Europe and Asia in 1453",
+      desc: "Zoomed out, the whole map reads like an antique atlas: 2,097 provinces and 415 realms."
     },
     {
       type: "image",
       thumb: "assets/map-balkans.webp",
-      title: "3D Campaign Map — Balkans & Anatolia",
-      desc: "Detailed topography, cities, marching armies, and sea lanes."
+      title: "3D Map: Constantinople and the Marmara",
+      desc: "Terrain, towns, fleets and armies around the City on the first morning."
+    },
+    {
+      type: "image",
+      thumb: "assets/japan.webp",
+      title: "Japan under the Ashikaga",
+      desc: "Kyoto and the shugo provinces, with towns built in each region's own style."
+    },
+    {
+      type: "image",
+      thumb: "assets/province.webp",
+      title: "Provinces and Markets",
+      desc: "Four tabs for every province, with its buildings, people and troops, beside the market it trades in."
     },
     {
       type: "image",
       thumb: "assets/battle.webp",
-      title: "Real-Time Tactical Battles",
-      desc: "Direct regiment control with formations, stances, morale, and speed controls."
+      title: "Real-Time Battles",
+      desc: "Command regiments with formations and stances, flank and encircle, or auto-resolve the fight."
     },
     {
       type: "image",
       thumb: "assets/court.webp",
-      title: "Court & Ruling Dynasty",
-      desc: "Historical 1453 rulers, traits, succession laws, and manuscript portraits."
+      title: "Court and Ruling Family",
+      desc: "Real rulers of 1453 with traits, heirs and councils. Full-body 3D portraits are new in the next build."
+    },
+    {
+      type: "image",
+      thumb: "assets/crowns.webp",
+      title: "Crowns to Claim",
+      desc: "58 nations to form, each with the lands it needs."
+    },
+    {
+      type: "image",
+      thumb: "assets/missions.webp",
+      title: "Mission Trees",
+      desc: "47 trees and 2,364 missions cover every one of the 415 countries of 1453."
+    },
+    {
+      type: "image",
+      thumb: "assets/peace.webp",
+      title: "Peace Deals",
+      desc: "See whether they will accept before you send, with advice on what to drop. Make separate peace with one enemy."
+    },
+    {
+      type: "image",
+      thumb: "assets/multiplayer.webp",
+      title: "Play with Friends",
+      desc: "Online through a join code, or on your local network. Every computer runs the same world."
+    },
+    {
+      type: "image",
+      thumb: "assets/fog.webp",
+      title: "Fog of War",
+      desc: "You see your own land, your neighbours, your allies, and what your armies and fleets can see."
+    },
+    {
+      type: "image",
+      thumb: "assets/event.webp",
+      title: "Historical Events",
+      desc: "Choices from the Janissaries and the sipahis to the Wars of the Roses."
     },
     {
       type: "image",
       thumb: "assets/trade.webp",
-      title: "Overland & Sea Trade Routes",
-      desc: "Route goods from Tabriz to Constantinople and manage toll policies."
+      title: "Overland and Sea Trade",
+      desc: "Open the best routes the game suggests, or route goods between markets yourself."
     },
     {
       type: "image",
       thumb: "assets/diplomacy.webp",
-      title: "Diplomacy & War Negotiation",
-      desc: "Form alliances, issue guarantees, enforce embargoes, and broker peace."
+      title: "Diplomacy and War",
+      desc: "Diplomats, fabricated claims, alliances, guarantees and embargoes."
+    },
+    {
+      type: "image",
+      thumb: "assets/great-powers.webp",
+      title: "Coming next: Great Powers and Ages",
+      desc: "The top eight powers can intervene in other wars; four Ages change the rules. In the next build."
+    },
+    {
+      type: "image",
+      thumb: "assets/plots.webp",
+      title: "Coming next: Plots and Intrigue",
+      desc: "Murder, coups, claims and blackmail, with a judgement when a plotter is found out. In the next build."
     }
   ];
 
@@ -293,7 +353,7 @@
       dotsEl.innerHTML = MEDIA.map(
         (_, i) =>
           `<button class="pager-num ${i === currentIdx ? "is-active" : ""}" data-slide="${i}" type="button" aria-label="Media slide ${i + 1}">${i + 1}</button>`
-      ).join("");
+      ).join("") + `<span class="pager-count" aria-hidden="true">${currentIdx + 1} / ${MEDIA.length}</span>`;
     }
   }
 
